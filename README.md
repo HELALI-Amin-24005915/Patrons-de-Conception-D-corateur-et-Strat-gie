@@ -1,1 +1,5 @@
-# Patrons-de-Conception-D-corateur-et-Strat-gie
+## Patrons de Conception : Décorateur et Stratégie
+
+### [Le Patron Décorateur 👍](Decorateur.md)
+
+### [Le Patron Stratégie 👀](Strategie.md)
