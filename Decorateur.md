@@ -23,38 +23,38 @@ référence vers cet objet pour pouvoir lui passer la main.
 
 Pseudo code SANS le décorateur 👍 :
 ```
-class Cafe\
-method cout() -\> 2\
-\
-class CafeAuLait extends Cafe\
-method cout() -\> super.cout() + 1\
-\
-class CafeSucre extends Cafe\
-method cout() -\> super.cout() + 0.5\
-\
-class CafeLaitSucre extends Cafe\
-method cout() -\> super.cout() + 1 + 0.5
+class Cafe
+    method cout() -> 2
+
+class CafeAuLait extends Cafe
+    method cout() -> super.cout() + 1
+
+class CafeSucre extends Cafe
+    method cout() -> super.cout() + 0.5
+
+class CafeLaitSucre extends Cafe
+    method cout() -> super.cout() + 1 + 0.5
 ```
 Pseudo code AVEC le décorateur 👍 :
 ```
-interface Boisson\
-method cout()\
-\
-class Cafe implements Boisson\
-method cout() -\> 2\
-\
-class BoissonDecorateur implements Boisson\
-attribute boisson: Boisson\
-constructor(boisson)\
-this.boisson = boisson\
-\
-class Lait extends BoissonDecorateur\
-method cout() -\> boisson.cout() + 1\
-\
-class Sucre extends BoissonDecorateur\
-method cout() -\> boisson.cout() + 0.5\
-\
-boisson = new Sucre(new Lait(new Cafe()))\
+interface Boisson
+    method cout()
+
+class Cafe implements Boisson
+    method cout() -> 2
+
+class BoissonDecorateur implements Boisson
+    attribute boisson: Boisson
+    constructor(boisson)
+    this.boisson = boisson
+
+class Lait extends BoissonDecorateur
+    method cout() -> boisson.cout() + 1
+
+class Sucre extends BoissonDecorateur
+    method cout() -> boisson.cout() + 0.5
+
+boisson = new Sucre(new Lait(new Cafe()))
 prix = boisson.cout()
 ```
 ### Les avantages et inconvénients :

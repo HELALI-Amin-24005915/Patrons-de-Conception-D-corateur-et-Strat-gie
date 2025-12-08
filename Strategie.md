@@ -25,32 +25,32 @@ juste en modifiant l'objet moteur.
 
 Pseudo code SANS la stratégie 👀 :
 ```
-class Voiture\
-method demarrer()\
-afficher(\"Démarrage diesel\")
+class Voiture
+    method demarrer()
+    afficher("Démarrage diesel")
 ```
 Pseudo code AVEC la stratégie 👀 :
 ```
-interface StrategieMoteur\
-method demarrer()\
-\
-class MoteurDiesel implements StrategieMoteur\
-method demarrer() -\> afficher(\"Démarrage diesel\")\
-\
-class MoteurElectrique implements StrategieMoteur\
-method demarrer() -\> afficher(\"Démarrage électrique\")\
-\
-class Voiture\
-attribute moteur: StrategieMoteur\
-constructor(moteur)\
-this.moteur = moteur\
-method demarrer()\
-moteur.demarrer()\
-\
-voiture = new Voiture(new MoteurDiesel())\
-voiture.demarrer()\
-\
-voiture.moteur = new MoteurElectrique()\
+interface StrategieMoteur
+    method demarrer()
+
+class MoteurDiesel implements StrategieMoteur
+    method demarrer() -> afficher("Démarrage diesel")
+
+class MoteurElectrique implements StrategieMoteur
+    method demarrer() -> afficher("Démarrage électrique")
+
+class Voiture
+    attribute moteur: StrategieMoteur
+    constructor(moteur)
+    this.moteur = moteur
+    method demarrer()
+    moteur.demarrer()
+
+voiture = new Voiture(new MoteurDiesel())
+voiture.demarrer()
+
+voiture.moteur = new MoteurElectrique()
 voiture.demarrer()
 ```
 ### Les avantages et inconvénients :
